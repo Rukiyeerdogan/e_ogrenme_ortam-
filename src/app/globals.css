@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Açık Tema - Krem, Turuncu, Lila */
+    --background: 36 100% 97%;       /* #FFF8F0 Krem */
+    --foreground: 0 0% 18%;          /* #2D2D2D Koyu Gri */
+
+    --card: 0 0% 100%;               /* #FFFFFF Beyaz */
+    --card-foreground: 0 0% 18%;
+
+    --primary: 24 100% 63%;          /* #FF8C42 Canlı Turuncu */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 268 49% 63%;        /* #9B72CF Sıcak Lila */
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 33 100% 92%;           /* Açık turuncu vurgu */
+    --accent-foreground: 24 100% 40%;
+
+    --muted: 36 30% 90%;
+    --muted-foreground: 0 0% 45%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 36 25% 85%;
+    --input: 36 25% 85%;
+    --ring: 24 100% 63%;
+
+    --radius: 1rem;                  /* Çocuk dostu yuvarlak köşeler */
+  }
+
+  .dark {
+    /* Koyu Tema - Gece Gökyüzü & Neon Vurgular */
+    --background: 240 28% 14%;       /* #1A1A2E Koyu Lacivert */
+    --foreground: 0 0% 91%;          /* #E8E8E8 Açık Gri */
+
+    --card: 240 26% 20%;             /* #252540 Koyu Kart */
+    --card-foreground: 0 0% 95%;
+
+    --primary: 26 100% 67%;          /* #FFA559 Parlak Turuncu */
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 262 83% 78%;        /* #B794F6 Parlak Lila */
+    --secondary-foreground: 0 0% 10%;
+
+    --accent: 240 20% 25%;
+    --accent-foreground: 0 0% 95%;
+
+    --muted: 240 15% 25%;
+    --muted-foreground: 240 5% 65%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 60% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 240 15% 28%;
+    --input: 240 15% 28%;
+    --ring: 26 100% 67%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    font-size: 16px; /* Çocuklar ve erişilebilirlik için minimum rahat font boyutu */
+  }
+}
+
+/* Tiptap Editör Stilleri */
+.tiptap {
+  outline: none;
+}
+
+.tiptap p {
+  margin: 0.5rem 0;
+  line-height: 1.6;
+}
+
+.tiptap h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem 0;
+  color: hsl(var(--foreground));
+}
+
+.tiptap h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0.75rem 0 0.5rem 0;
+  color: hsl(var(--foreground));
+}
+
+.tiptap h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.25rem 0;
+  color: hsl(var(--foreground));
+}
+
+.tiptap ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.tiptap ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.tiptap li {
+  margin: 0.25rem 0;
+}
+
+.tiptap a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tiptap blockquote {
+  border-left: 4px solid hsl(var(--primary));
+  padding-left: 1rem;
+  margin: 0.75rem 0;
+  color: hsl(var(--muted-foreground));
+  font-style: italic;
+}
+
+.tiptap code {
+  background-color: hsl(var(--muted));
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.375rem;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+/* Kaydırma Çubuğu */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.6);
+}
+

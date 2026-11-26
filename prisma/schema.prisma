@@ -1,0 +1,106 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String         @id @default(cuid())
+  name          String
+  email         String         @unique
+  password      String
+  role          String         @default("STUDENT") // STUDENT, TEACHER, ADMIN
+  about         String?
+  avatar        String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  courses       Course[]       @relation("TeacherCourses")
+  enrollments   Enrollment[]
+  submissions   Submission[]
+  announcements Announcement[]
+}
+
+model Course {
+  id               String         @id @default(cuid())
+  title            String
+  shortDescription String?        // Kısa açıklama (herkese açık)
+  content          String?        // Zengin metin ders içeriği (sadece öğretmen ve kayıtlı öğrencilere)
+  description      String?        // Yedek alan
+  image            String?
+  teacherId        String
+  teacher          User           @relation("TeacherCourses", fields: [teacherId], references: [id], onDelete: Cascade)
+  published        Boolean        @default(true)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  lessons          Lesson[]
+  enrollments      Enrollment[]
+  assignments      Assignment[]
+  announcements    Announcement[]
+}
+
+model Lesson {
+  id        String   @id @default(cuid())
+  title     String
+  content   String?
+  order     Int      @default(0)
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Enrollment {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId   String
+  course     Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  status     String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  enrolledAt DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, courseId])
+}
+
+model Assignment {
+  id          String       @id @default(cuid())
+  title       String
+  description String?      // Zengin metin editörlü açıklama
+  dueDate     DateTime?
+  maxGrade    Int          @default(100) // Maksimum puan
+  courseId    String
+  course      Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  submissions Submission[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @default(now()) @updatedAt
+}
+
+model Submission {
+  id           String     @id @default(cuid())
+  content      String?    // Zengin metin yanıt
+  assignmentId String
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  studentId    String
+  student      User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  grade        Int?
+  feedback     String?    // Zengin metin geri bildirim
+  submittedAt  DateTime   @default(now())
+  gradedAt     DateTime?
+  updatedAt    DateTime   @default(now()) @updatedAt
+
+  @@unique([assignmentId, studentId])
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  content   String?  // Zengin metin duyuru metni
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
