@@ -19,6 +19,7 @@ export default withAuth(
     return NextResponse.next();
   },
   {
+    secret: process.env.NEXTAUTH_SECRET || "robokod-atolyesi-super-secret-key-123456789",
     callbacks: {
       authorized: ({ token }) => !!token,
     },
